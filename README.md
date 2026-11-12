@@ -1,0 +1,2 @@
+# DepoRepo
+Inventory management application
