@@ -1,0 +1,54 @@
+Raktárkészlet kezelő
+
+Törzsadat kezelés, 3 tábla
+
+- Cikktörzs: létrehozás, módosítás, inaktiválás
+  adatok: cikkszám, megnevezés, mennyiségi egység, kategória, minimum készletszint, használhatóság
+- Partnerek: létrehozás, módosítás, inaktiválás
+  adatok: id, típus (beszállító / anyagfelhasználó) név, e-mail, létrehozva, inaktiválva, módosító
+- Felhasználók: létrehozás, módosítás, inaktiválás
+  adatok: id, szerep (olvasó / raktáros / admin) név, e-mail, létrehozva, inaktiválva, módosító
+
+Inaktivált felhasználó nem léphet be, inaktivált partner nem választható ki készlet mozgatásnál.
+
+Készletmozgás, 1 tábla
+
+adatok: cikkszám, mennyiség, mozgás típus (be / ki / korrekció / sztornó), partnerID, userID, timestamp, megjegyzés
+
+mozgás típusok (jöhet +1 táblából, de lehet fixen beégetve is):
+- bevételezés
+- kiadás
+- korrekció: selejtezés vagy leltárhiány kezeléshez. nem módosít, csak új rekord mennyiség korrekcióval
+- sztornó: nem töröl, csak új rekord negált mennyiséggel
+
+Bevételezés és kiadás esetén csak a nem autofill mezők láthatók, azok értékei listából választhatók, gépelésre megjelennek találatok. cikkszám és megnevezés közül csak az egyiket kell megadni.
+
+Bevételezés nem fogadhat el 1-től kisebb értéket, kiadásnál a cikk kiválasztására jelenjen meg a kiadható készlet, attól nagyobb mennyiséget nem fogadhat el.
+
+Lekérdezések
+
+- Aktuális készlet listája szűrési és rendezési lehetőséggel
+- Mozgásnapló: időszak, típus és felhasználó szerinti szűréssel.
+- Alacsony készlet: azon cikkek, amelyek a minimális készletszint alá estek.
+
+Korrekció a készlet listában kiválasztott elemen lehetséges úgy, hogy új rekord jön létre a kiválasztott elem adataival, módosítható mennyiséggel. Az új rekord mentése az eredeti mennyiség és a módosított érték különbözetével történjen. Negatív készletet nem eredményezhet.
+
+Sztornó a mozgásnaplóban kiválasztott elemeken lehetséges úgy, hogy új rekord jön létre a kiválasztott elem adataival, negált mennyiséggel.
+
+Korrekció és sztornó esetén megjegyzés kötelező.
+
+Csak az admin jogosult felhasználó kezelésre és csak az asztali alkalmazásban lenne ez a funkció, de REST API-n keresztül.
+
+A CRUD műveletek közül a Delete ugyan nem lesz alkalmazva sehol, de ez védhető azzal, hogy így egy plusz logtábla nélkül is naplózott marad minden mozgás.
+
+Az alábbi funkciókat már nem tenném bele, csak továbbfejlesztési lehetőségekként sorolnám a doksiban:
+
+- vonalkód-olvasás integrálása
+- sorozatszámos tételek kezelése
+- tranzakciós bizonylat nyomtatás
+- leltár és az eltérések korrekciós mozgássá alakítása
+- leltárhoz kapcsolódó készlet zárás és nyitás (leltár előtti tétel nem sztornózható)
+- lekérdezések eredményhalmazának exportálása CSV vagy Excel fájlba
+- kiválasztott tételek időbeli készletszint grafikonja
+- rendelés összeállítás és küldés az alacsony készletszint riport alapján
+- nagy méretű adatbázis esetén az aktuális készlet kiírása külön táblába és annak frissítése az azt megkívánó műveleteknél
