@@ -392,12 +392,12 @@ CREATE TABLE IF NOT EXISTS `users` (
 --
 
 INSERT INTO `users` (`UserID`, `UserName`, `FirstName`, `LastName`, `UserEmail`, `UserRole`, `UserStatus`, `CreatedDate`, `ModifiedDate`, `UpdatedBy`, `Password`) VALUES
-(1, 'ipolefko', 'Istvan', 'Polefko', 'polefko.istvan@t-online.hu', 1, 1, '2026-11-14 00:00:00', NULL, 1, ''),
-(2, 'ginanovak', 'Georgina', 'Novak', 'ginanovak@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1, ''),
-(3, 'sandorsaffron', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1, ''),
-(4, 'jozsi', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1, ''),
-(5, 'kata', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1, ''),
-(6, 'boss', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1, '');
+(1, 'ipolefko', 'Istvan', 'Polefko', 'polefko.istvan@t-online.hu', 1, 1, '2026-11-14 00:00:00', NULL, 1, 'cicamica'),
+(2, 'ginanovak', 'Georgina', 'Novak', 'ginanovak@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1, 'ginapw12'),
+(3, 'sandorsaffron', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1, 'sanyipw1'),
+(4, 'jozsi', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1, 'raklap01'),
+(5, 'kata', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1, 'raklap02'),
+(6, 'boss', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1, 'raklap03');
 
 --
 -- Megkötések a kiírt táblákhoz
