@@ -26,7 +26,7 @@ USE `raktarkeszlet`;
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `movements`
+-- Tábla szerkezet a `movements` táblához
 --
 
 DROP TABLE IF EXISTS `movements`;
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `movements` (
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `movements`
+-- A `movements` tábla rekordjai
 --
 
 INSERT INTO `movements` (`TrID`, `ItemNumber`, `Quantity`, `MvmCode`, `CreatedAt`, `Description`, `PartnerID`, `CreatedBy`) VALUES
@@ -58,7 +58,7 @@ INSERT INTO `movements` (`TrID`, `ItemNumber`, `Quantity`, `MvmCode`, `CreatedAt
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `mvmcodes`
+-- Tábla szerkezet az `mvmcodes` táblához
 --
 
 DROP TABLE IF EXISTS `mvmcodes`;
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS `mvmcodes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `mvmcodes`
+-- Az `mvmcodes` tábla rekordjai
 --
 
 INSERT INTO `mvmcodes` (`MovementCode`, `MovementType`) VALUES
@@ -81,7 +81,7 @@ INSERT INTO `mvmcodes` (`MovementCode`, `MovementType`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `partners`
+-- Tábla szerkezet a `partners` táblához
 --
 
 DROP TABLE IF EXISTS `partners`;
@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS `partners` (
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `partners`
+-- A `partners` tábla rekorsjai
 --
 
 INSERT INTO `partners` (`PartnerID`, `PartnerName`, `PartnerEmail`, `CreatedDate`, `ModifiedDate`, `PartnerStatus`, `UpdatedBy`, `IsDealer`) VALUES
@@ -114,7 +114,7 @@ INSERT INTO `partners` (`PartnerID`, `PartnerName`, `PartnerEmail`, `CreatedDate
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `prdcategories`
+-- Tábla szerkezet a `prdcategories` táblához
 --
 
 DROP TABLE IF EXISTS `prdcategories`;
@@ -125,7 +125,7 @@ CREATE TABLE IF NOT EXISTS `prdcategories` (
 ) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `prdcategories`
+-- A `prdcategories` tábla rekordjai
 --
 
 INSERT INTO `prdcategories` (`PrdCategoryID`, `ProductCategory`) VALUES
@@ -149,7 +149,7 @@ INSERT INTO `prdcategories` (`PrdCategoryID`, `ProductCategory`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `products`
+-- Tábla szerkezet a `products` táblához
 --
 
 DROP TABLE IF EXISTS `products`;
@@ -165,7 +165,7 @@ CREATE TABLE IF NOT EXISTS `products` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `products`
+-- A `products` tábla rekordjai
 --
 
 INSERT INTO `products` (`ItemNumber`, `ProductName`, `UnitsOfMeasure`, `MinStockLevel`, `ProductStatus`, `Category`) VALUES
@@ -344,7 +344,7 @@ INSERT INTO `products` (`ItemNumber`, `ProductName`, `UnitsOfMeasure`, `MinStock
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `userroles`
+-- Tábla szerkezet a `userroles` táblához
 --
 
 DROP TABLE IF EXISTS `userroles`;
@@ -355,7 +355,7 @@ CREATE TABLE IF NOT EXISTS `userroles` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `userroles`
+-- A `userroles` tábla rekordjai
 --
 
 INSERT INTO `userroles` (`RoleID`, `RoleName`) VALUES
@@ -367,37 +367,38 @@ INSERT INTO `userroles` (`RoleID`, `RoleName`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet ehhez a táblához `users`
+-- Tábla szerkezet a `users` táblához
 --
 
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE IF NOT EXISTS `users` (
   `UserID` int NOT NULL AUTO_INCREMENT,
   `UserName` varchar(50) COLLATE utf8mb4_hungarian_ci NOT NULL,
+  `Password` text CHARACTER SET utf8mb4 COLLATE utf8mb4_hungarian_ci NOT NULL,
+  `Salt` text CHARACTER SET utf8mb4 COLLATE utf8mb4_hungarian_ci NOT NULL,
   `FirstName` varchar(50) COLLATE utf8mb4_hungarian_ci NOT NULL,
   `LastName` varchar(50) COLLATE utf8mb4_hungarian_ci NOT NULL,
   `UserEmail` varchar(100) COLLATE utf8mb4_hungarian_ci NOT NULL,
   `UserRole` tinyint(1) NOT NULL,
   `UserStatus` tinyint(1) NOT NULL,
-  `CreatedDate` datetime DEFAULT NULL,
+  `CreatedDate` datetime DEFAULT CURRENT_TIMESTAMP,
   `ModifiedDate` datetime DEFAULT NULL,
   `UpdatedBy` smallint DEFAULT NULL,
-  `Password` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_hungarian_ci NOT NULL,
   PRIMARY KEY (`UserID`),
   KEY `UserRole` (`UserRole`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A tábla adatainak kiíratása `users`
+-- A `users` tábla rekordjai
 --
 
-INSERT INTO `users` (`UserID`, `UserName`, `FirstName`, `LastName`, `UserEmail`, `UserRole`, `UserStatus`, `CreatedDate`, `ModifiedDate`, `UpdatedBy`, `Password`) VALUES
-(1, 'ipolefko', 'Istvan', 'Polefko', 'polefko.istvan@t-online.hu', 1, 1, '2026-11-14 00:00:00', NULL, 1, 'cicamica'),
-(2, 'ginanovak', 'Georgina', 'Novak', 'ginanovak@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1, 'ginapw12'),
-(3, 'sandorsaffron', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1, 'sanyipw1'),
-(4, 'jozsi', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1, 'raklap01'),
-(5, 'kata', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1, 'raklap02'),
-(6, 'boss', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1, 'raklap03');
+INSERT INTO `users` (`UserID`, `UserName`, `Password`, `Salt`, `FirstName`, `LastName`, `UserEmail`, `UserRole`, `UserStatus`, `CreatedDate`, `ModifiedDate`, `UpdatedBy`) VALUES
+(1, 'ipolefko', 'UIlG8QlV03Mb+1QeZAebi4QIbBZyEspL7q835Bdz1OU=', 'BbxwXuMgt5kLJhADL8W+CQ==', 'Istvan', 'Polefko', 'polefko.istvan@t-online.hu', 1, 1, '2026-11-14 00:00:00', NULL, 1),
+(2, 'ginanovak', 'siCdhFD0ICB19hVU4UTZEonvYWTIH1AUAcu39BrA9ag=', 'gA4immsJ5R0GnmmL+agWKQ==', 'Georgina', 'Novak', 'ginanovak@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
+(3, 'sandorsaffron', 'P/ADnJdGJVteQOF4hIAy8BEv8/h5DMqPJ3DxVkWoSxo=', 'AVMWriwpEUxGTnyvhMLz7Q==', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
+(4, 'jozsi', 'domYJBE2RwCSx/Zuzgszd12tjPWbHorKN0nx5O4tA28=', 'uVW7Y66uemsQk5jiiO7wRA==', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
+(5, 'kata', 'TlVRSrmNo6ypkfURZrADgKb1gWryWUBN5htmQXgxLSY=', 'leA0n6brErpi33itfNixTQ==', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
+(6, 'boss', 'T5V1TmQSBLtW/fFB6YE1HKtPsxOJxdu0o4Dy2q3Ec+k=', '9HcTkAlj++RbklK+sJhAjA==', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1);
 
 --
 -- Megkötések a kiírt táblákhoz
