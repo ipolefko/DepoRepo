@@ -4,6 +4,7 @@ using DepoApi.Models;
 using DepoApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DepoApi.Controllers;
 
@@ -85,6 +86,7 @@ public class ProductsController : ControllerBase
     }
 
     // Új termék létrehozása
+    [Authorize(Roles = "1,2")]
     [HttpPost]
     public async Task<IActionResult> CreateProduct(
         ProductCreateDto dto)
@@ -126,6 +128,7 @@ public class ProductsController : ControllerBase
     }
 
     // Termék módosítása
+    [Authorize(Roles = "1,2")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateProduct(
         int id, ProductDto dto)
@@ -149,6 +152,7 @@ public class ProductsController : ControllerBase
     }
 
     // Termék aktiválása vagy inaktiválása
+    [Authorize(Roles = "1,2")]
     [HttpPatch("{id:int}/status")]
     public async Task<IActionResult> ChangeStatus(
         int id, [FromQuery] bool active)
