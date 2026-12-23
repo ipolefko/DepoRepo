@@ -1,0 +1,6 @@
+@DepoApi_HostAddress = http://localhost:5274
+
+GET {{DepoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
