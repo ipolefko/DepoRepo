@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using DepoApi.DTOs;
 using DepoApi.Models;
 using System.Data;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DepoApi.Controllers;
 
@@ -13,6 +14,8 @@ namespace DepoApi.Controllers;
 public class MovementsController : ControllerBase
 {
     private readonly AppDbContext _context;
+    private int CurrentUserId =>
+    int.Parse(User.FindFirst("sub")!.Value);
 
     public MovementsController(AppDbContext context)
     {
@@ -76,6 +79,7 @@ public class MovementsController : ControllerBase
     }
 
     // Bevételezés
+    [Authorize(Roles = "1,2")]
     [HttpPost("receive")]
     public async Task<IActionResult> Receive(MovementDto dto)
     {
@@ -83,6 +87,7 @@ public class MovementsController : ControllerBase
     }
 
     // Kiadás
+    [Authorize(Roles = "1,2")]
     [HttpPost("issue")]
     public async Task<IActionResult> Issue(MovementDto dto)
     {
@@ -125,7 +130,7 @@ public class MovementsController : ControllerBase
 
         // Felhasználó ellenőrzése
         var userExists = await _context.Users
-            .AnyAsync(u => u.UserId == dto.UserId &&
+            .AnyAsync(u => u.UserId == CurrentUserId &&
                            u.UserStatus == 1);
 
         if (!userExists)
@@ -159,7 +164,7 @@ public class MovementsController : ControllerBase
             Quantity = quantity,
             MvmCode = movementType,
             PartnerId = dto.PartnerId,
-            CreatedBy = dto.UserId,
+            CreatedBy = CurrentUserId,
             CreatedAt = DateTime.UtcNow,
             Description = dto.Description
         };
@@ -181,6 +186,7 @@ public class MovementsController : ControllerBase
     }
 
     // Készletkorrekció
+    [Authorize(Roles = "1,2,3")]
     [HttpPost("correction")]
     public async Task<IActionResult> CorrectStock(
         CorrectionDto dto)
@@ -206,7 +212,7 @@ public class MovementsController : ControllerBase
             return BadRequest("Érvénytelen partner.");
 
         var userExists = await _context.Users
-            .AnyAsync(u => u.UserId == dto.UserId &&
+            .AnyAsync(u => u.UserId == CurrentUserId &&
                            u.UserStatus == 1);
 
         if (!userExists)
@@ -230,7 +236,7 @@ public class MovementsController : ControllerBase
             Quantity = (short)difference,
             MvmCode = 3,
             PartnerId = dto.PartnerId,
-            CreatedBy = dto.UserId,
+            CreatedBy = CurrentUserId,
             CreatedAt = DateTime.UtcNow,
             Description = dto.Description
         };
@@ -250,6 +256,7 @@ public class MovementsController : ControllerBase
     }
 
     // Korábbi készletmozgás sztornózása
+    [Authorize(Roles = "1,2")]
     [HttpPost("{id:int}/reverse")]
     public async Task<IActionResult> ReverseMovement(
         int id, ReversalDto dto)
@@ -276,7 +283,7 @@ public class MovementsController : ControllerBase
                 "Ezt a mozgást már sztornózták.");
 
         var userExists = await _context.Users
-            .AnyAsync(u => u.UserId == dto.UserId &&
+            .AnyAsync(u => u.UserId == CurrentUserId &&
                            u.UserStatus == 1);
 
         if (!userExists)
@@ -305,7 +312,7 @@ public class MovementsController : ControllerBase
             Quantity = (short)reverseQuantity,
             MvmCode = 4,
             PartnerId = original.PartnerId,
-            CreatedBy = dto.UserId,
+            CreatedBy = CurrentUserId,
             CreatedAt = DateTime.UtcNow,
             Description = dto.Description,
             OriginalMovementId = original.TrId

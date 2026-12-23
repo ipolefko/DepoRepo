@@ -13,9 +13,6 @@ public class MovementDto
     [Range(1, int.MaxValue)]
     public int PartnerId { get; set; }
 
-    [Range(1, int.MaxValue)]
-    public int UserId { get; set; }
-
     [MaxLength(255)]
     public string? Description { get; set; }
 }

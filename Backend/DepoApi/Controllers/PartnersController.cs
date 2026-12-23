@@ -4,6 +4,7 @@ using DepoApi.Models;
 using DepoApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DepoApi.Controllers;
 
@@ -86,6 +87,7 @@ public class PartnersController : ControllerBase
     }
 
     // Új partner létrehozása
+    [Authorize(Roles = "1,2")]
     [HttpPost]
     public async Task<IActionResult> CreatePartner(
         PartnerDto dto)
@@ -116,6 +118,7 @@ public class PartnersController : ControllerBase
     }
 
     // Partner módosítása
+    [Authorize(Roles = "1,2")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdatePartner(
         int id, PartnerDto dto)
@@ -136,6 +139,7 @@ public class PartnersController : ControllerBase
     }
 
     // Partner aktiválása vagy inaktiválása
+    [Authorize(Roles = "1,2")]
     [HttpPatch("{id:int}/status")]
     public async Task<IActionResult> ChangeStatus(
         int id, [FromQuery] bool active)
