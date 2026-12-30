@@ -403,8 +403,7 @@ INSERT INTO `users` (`UserID`, `UserName`, `Password`, `Salt`, `FirstName`, `Las
 (4, 'jozsi', 'AQAAAAIAAYagAAAAECpWPU7EdPOFcm9atZzCHW6VQTqUxpHjSmMGx1NyX/YJZKQlOOHV8Qytgz99S7x/MQ==', '', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
 (5, 'kata', 'AQAAAAIAAYagAAAAELnJjE12tijnq+cW8g+9sqYnUjptbLCP7aRaLiJ7hdOU2pKrSbOvxcrQgbFMR7wp5w==', '', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
 (6, 'boss', 'AQAAAAIAAYagAAAAED6bZivgk1JpqAAckcBj1Wa2xpXZsdKtZIRIk/NZl0YZh+nEy/6UZTgDC20wAYekuw==', '', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1),
-(7, 'admin', 'AQAAAAIAAYagAAAAEDTX4bMr8GLGXTK2li4PvQ4MYsdnIQOXvAQRwJoiohUIRvcrJ7UrGy05yfGCwQ1TJA==', '', 'Gazdi', 'Rendszer', 'rgazdi@gmail.com', 1, 1, '2026-12-30 00:00:00', NULL, 1),
-(8, 'depo_admin', 'AQAAAAIAAYagAAAAEDYydwuOMwDYDJUXpsYQ0notN9KfDFiwXXMdJLhGf3G5kM6Kz+TNa6VwcBQFdFV+WA==', '', 'Depo', 'Admin', 'admin@example.com', 1, 1, '2026-12-30 19:33:37', NULL, NULL);
+(7, 'admin', 'AQAAAAIAAYagAAAAEDTX4bMr8GLGXTK2li4PvQ4MYsdnIQOXvAQRwJoiohUIRvcrJ7UrGy05yfGCwQ1TJA==', '', 'Gazdi', 'Rendszer', 'rgazdi@gmail.com', 1, 1, '2026-12-30 00:00:00', NULL, 1);
 
 --
 -- Megkötések a kiírt táblákhoz
