@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1:3306
--- Létrehozás ideje: 2026. Dec 30. 20:06
+-- Létrehozás ideje: 2026. Dec 30. 18:50
 -- Kiszolgáló verziója: 8.4.7
 -- PHP verzió: 8.3.28
 
@@ -390,21 +390,20 @@ CREATE TABLE IF NOT EXISTS `users` (
   `UpdatedBy` smallint DEFAULT NULL,
   PRIMARY KEY (`UserID`),
   KEY `UserRole` (`UserRole`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
 -- A tábla adatainak kiíratása `users`
 --
 
 INSERT INTO `users` (`UserID`, `UserName`, `Password`, `Salt`, `FirstName`, `LastName`, `UserEmail`, `UserRole`, `UserStatus`, `CreatedDate`, `ModifiedDate`, `UpdatedBy`) VALUES
-(1, 'ipolefko', 'AQAAAAIAAYagAAAAEPijzT4yJh5SI+9bTOnlIw5l7za4shVQpADSSpVFGuKv2GXsKuEJjR+VH3Xp30OH+A==', '', 'Istvan', 'Polefko', 'polefko.istvan@t-online.hu', 1, 1, '2026-11-14 00:00:00', NULL, 1),
-(2, 'ginanovak', 'AQAAAAIAAYagAAAAEKj1Hk0TS67IJ0Ktx/jI5Gw6/LgVeVzSvhT0ME5UrZ5ztuv3vv5f94s6upb87lVVOA==', '', 'Georgina', 'Novak', 'ginanovak@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
-(3, 'sandorsaffron', 'AQAAAAIAAYagAAAAEFUYRemm5lClyx2U9fM4x0syIwyNaByazB0vh13OPLxzDgD/qHsv6ZUfw5AGuWmr8Q==', '', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
-(4, 'jozsi', 'AQAAAAIAAYagAAAAECpWPU7EdPOFcm9atZzCHW6VQTqUxpHjSmMGx1NyX/YJZKQlOOHV8Qytgz99S7x/MQ==', '', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
-(5, 'kata', 'AQAAAAIAAYagAAAAELnJjE12tijnq+cW8g+9sqYnUjptbLCP7aRaLiJ7hdOU2pKrSbOvxcrQgbFMR7wp5w==', '', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
-(6, 'boss', 'AQAAAAIAAYagAAAAED6bZivgk1JpqAAckcBj1Wa2xpXZsdKtZIRIk/NZl0YZh+nEy/6UZTgDC20wAYekuw==', '', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1),
-(7, 'admin', 'AQAAAAIAAYagAAAAEDTX4bMr8GLGXTK2li4PvQ4MYsdnIQOXvAQRwJoiohUIRvcrJ7UrGy05yfGCwQ1TJA==', '', 'Gazdi', 'Rendszer', 'rgazdi@gmail.com', 1, 1, '2026-12-30 00:00:00', NULL, 1),
-(8, 'depo_admin', 'AQAAAAIAAYagAAAAEDYydwuOMwDYDJUXpsYQ0notN9KfDFiwXXMdJLhGf3G5kM6Kz+TNa6VwcBQFdFV+WA==', '', 'Depo', 'Admin', 'admin@example.com', 1, 1, '2026-12-30 19:33:37', NULL, NULL);
+(1, 'ipolefko', 'UIlG8QlV03Mb+1QeZAebi4QIbBZyEspL7q835Bdz1OU=', 'BbxwXuMgt5kLJhADL8W+CQ==', 'Istvan', 'Polefko', 'polefko.istvan@t-online.hu', 1, 1, '2026-11-14 00:00:00', NULL, 1),
+(2, 'ginanovak', 'siCdhFD0ICB19hVU4UTZEonvYWTIH1AUAcu39BrA9ag=', 'gA4immsJ5R0GnmmL+agWKQ==', 'Georgina', 'Novak', 'ginanovak@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
+(3, 'sandorsaffron', 'P/ADnJdGJVteQOF4hIAy8BEv8/h5DMqPJ3DxVkWoSxo=', 'AVMWriwpEUxGTnyvhMLz7Q==', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
+(4, 'jozsi', 'domYJBE2RwCSx/Zuzgszd12tjPWbHorKN0nx5O4tA28=', 'uVW7Y66uemsQk5jiiO7wRA==', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
+(5, 'kata', 'TlVRSrmNo6ypkfURZrADgKb1gWryWUBN5htmQXgxLSY=', 'leA0n6brErpi33itfNixTQ==', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
+(6, 'boss', 'T5V1TmQSBLtW/fFB6YE1HKtPsxOJxdu0o4Dy2q3Ec+k=', '9HcTkAlj++RbklK+sJhAjA==', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1),
+(7, 'admin', 'DisUhUkTC03GZe1cCJqauyYrqu/AHXrT4Y3UB+P9Vvw=', '8xjs2mYLVlaV8FPC/3COkw==', 'Gazdi', 'Rendszer', 'rgazdi@gmail.com', 1, 1, '2026-12-30 00:00:00', NULL, 1);
 
 --
 -- Megkötések a kiírt táblákhoz
