@@ -1,0 +1,12 @@
+body {
+  min-height: 100vh;
+  background-color: #f3f5f7;
+}
+
+.belepo-kartya {
+  max-width: 420px;
+}
+
+.urlap {
+  max-width: 560px;
+}
