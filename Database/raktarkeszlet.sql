@@ -110,6 +110,8 @@ INSERT INTO `partners` (`PartnerID`, `PartnerName`, `PartnerEmail`, `CreatedDate
 (6, 'Gomb Elemér', NULL, '2026-11-14 21:45:43', NULL, 1, 0, 0),
 (7, 'Felszer Elek', NULL, '2026-11-14 21:46:00', NULL, 1, 0, 0),
 (8, 'Csatla Kolos', NULL, '2026-11-14 21:46:40', NULL, 1, 0, 0);
+(9, 'Leltározó', NULL, '2026-12-30 17:58:46', NULL, 1, 0, 0);
+(10, 'Selejtező', NULL, '2026-12-30 17:59:16', NULL, 1, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -399,6 +401,8 @@ INSERT INTO `users` (`UserID`, `UserName`, `Password`, `Salt`, `FirstName`, `Las
 (4, 'jozsi', 'domYJBE2RwCSx/Zuzgszd12tjPWbHorKN0nx5O4tA28=', 'uVW7Y66uemsQk5jiiO7wRA==', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
 (5, 'kata', 'TlVRSrmNo6ypkfURZrADgKb1gWryWUBN5htmQXgxLSY=', 'leA0n6brErpi33itfNixTQ==', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
 (6, 'boss', 'T5V1TmQSBLtW/fFB6YE1HKtPsxOJxdu0o4Dy2q3Ec+k=', '9HcTkAlj++RbklK+sJhAjA==', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1);
+(7, 'admin', 'DisUhUkTC03GZe1cCJqauyYrqu/AHXrT4Y3UB+P9Vvw=', '8xjs2mYLVlaV8FPC/3COkw==', 'Gazdi', 'Rendszer', 'rgazdi@gmail.com', 1, 1, '2026-12-30 00:00:00', NULL, 1);
+
 
 --
 -- Megkötések a kiírt táblákhoz
