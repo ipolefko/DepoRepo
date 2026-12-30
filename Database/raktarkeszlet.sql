@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1:3306
--- Létrehozás ideje: 2026. Nov 14. 22:06
+-- Létrehozás ideje: 2026. Dec 30. 18:50
 -- Kiszolgáló verziója: 8.4.7
 -- PHP verzió: 8.3.28
 
@@ -26,7 +26,7 @@ USE `raktarkeszlet`;
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet a `movements` táblához
+-- Tábla szerkezet ehhez a táblához `movements`
 --
 
 DROP TABLE IF EXISTS `movements`;
@@ -35,11 +35,13 @@ CREATE TABLE IF NOT EXISTS `movements` (
   `ItemNumber` int NOT NULL,
   `Quantity` smallint NOT NULL,
   `MvmCode` tinyint NOT NULL,
-  `CreatedAt` datetime NOT NULL,
+  `CreatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `Description` varchar(255) COLLATE utf8mb4_hungarian_ci DEFAULT NULL,
   `PartnerID` int NOT NULL,
   `CreatedBy` int NOT NULL,
+  `OriginalMovementID` int DEFAULT NULL,
   PRIMARY KEY (`TrID`),
+  UNIQUE KEY `uq_original_movement` (`OriginalMovementID`),
   KEY `ItemNumber` (`ItemNumber`),
   KEY `MvmCode` (`MvmCode`),
   KEY `PartnerID` (`PartnerID`),
@@ -47,18 +49,18 @@ CREATE TABLE IF NOT EXISTS `movements` (
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A `movements` tábla rekordjai
+-- A tábla adatainak kiíratása `movements`
 --
 
-INSERT INTO `movements` (`TrID`, `ItemNumber`, `Quantity`, `MvmCode`, `CreatedAt`, `Description`, `PartnerID`, `CreatedBy`) VALUES
-(1, 13042, 860, 1, '2026-11-14 21:56:23', NULL, 1, 1),
-(2, 22015, 610, 1, '2026-11-14 22:03:06', NULL, 1, 1),
-(3, 13062, 600, 1, '2026-11-14 22:03:43', NULL, 4, 1);
+INSERT INTO `movements` (`TrID`, `ItemNumber`, `Quantity`, `MvmCode`, `CreatedAt`, `Description`, `PartnerID`, `CreatedBy`, `OriginalMovementID`) VALUES
+(1, 13042, 860, 1, '2026-11-14 21:56:23', NULL, 1, 1, NULL),
+(2, 22015, 610, 1, '2026-11-14 22:03:06', NULL, 1, 1, NULL),
+(3, 13062, 600, 1, '2026-11-14 22:03:43', NULL, 4, 1, NULL);
 
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet az `mvmcodes` táblához
+-- Tábla szerkezet ehhez a táblához `mvmcodes`
 --
 
 DROP TABLE IF EXISTS `mvmcodes`;
@@ -69,7 +71,7 @@ CREATE TABLE IF NOT EXISTS `mvmcodes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- Az `mvmcodes` tábla rekordjai
+-- A tábla adatainak kiíratása `mvmcodes`
 --
 
 INSERT INTO `mvmcodes` (`MovementCode`, `MovementType`) VALUES
@@ -81,7 +83,7 @@ INSERT INTO `mvmcodes` (`MovementCode`, `MovementType`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet a `partners` táblához
+-- Tábla szerkezet ehhez a táblához `partners`
 --
 
 DROP TABLE IF EXISTS `partners`;
@@ -89,16 +91,16 @@ CREATE TABLE IF NOT EXISTS `partners` (
   `PartnerID` int NOT NULL AUTO_INCREMENT,
   `PartnerName` varchar(150) COLLATE utf8mb4_hungarian_ci DEFAULT NULL,
   `PartnerEmail` varchar(100) COLLATE utf8mb4_hungarian_ci DEFAULT NULL,
-  `CreatedDate` datetime NOT NULL,
+  `CreatedDate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `ModifiedDate` datetime DEFAULT NULL,
   `PartnerStatus` tinyint(1) NOT NULL,
   `UpdatedBy` smallint DEFAULT NULL,
   `IsDealer` tinyint(1) NOT NULL,
   PRIMARY KEY (`PartnerID`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A `partners` tábla rekorsjai
+-- A tábla adatainak kiíratása `partners`
 --
 
 INSERT INTO `partners` (`PartnerID`, `PartnerName`, `PartnerEmail`, `CreatedDate`, `ModifiedDate`, `PartnerStatus`, `UpdatedBy`, `IsDealer`) VALUES
@@ -109,14 +111,14 @@ INSERT INTO `partners` (`PartnerID`, `PartnerName`, `PartnerEmail`, `CreatedDate
 (5, 'Kábel Ábel', NULL, '2026-11-14 21:44:47', NULL, 1, 0, 0),
 (6, 'Gomb Elemér', NULL, '2026-11-14 21:45:43', NULL, 1, 0, 0),
 (7, 'Felszer Elek', NULL, '2026-11-14 21:46:00', NULL, 1, 0, 0),
-(8, 'Csatla Kolos', NULL, '2026-11-14 21:46:40', NULL, 1, 0, 0);
-(9, 'Leltározó', NULL, '2026-12-30 17:58:46', NULL, 1, 0, 0);
+(8, 'Csatla Kolos', NULL, '2026-11-14 21:46:40', NULL, 1, 0, 0),
+(9, 'Leltározó', NULL, '2026-12-30 17:58:46', NULL, 1, 0, 0),
 (10, 'Selejtező', NULL, '2026-12-30 17:59:16', NULL, 1, 0, 0);
 
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet a `prdcategories` táblához
+-- Tábla szerkezet ehhez a táblához `prdcategories`
 --
 
 DROP TABLE IF EXISTS `prdcategories`;
@@ -127,7 +129,7 @@ CREATE TABLE IF NOT EXISTS `prdcategories` (
 ) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A `prdcategories` tábla rekordjai
+-- A tábla adatainak kiíratása `prdcategories`
 --
 
 INSERT INTO `prdcategories` (`PrdCategoryID`, `ProductCategory`) VALUES
@@ -151,7 +153,7 @@ INSERT INTO `prdcategories` (`PrdCategoryID`, `ProductCategory`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet a `products` táblához
+-- Tábla szerkezet ehhez a táblához `products`
 --
 
 DROP TABLE IF EXISTS `products`;
@@ -167,7 +169,7 @@ CREATE TABLE IF NOT EXISTS `products` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A `products` tábla rekordjai
+-- A tábla adatainak kiíratása `products`
 --
 
 INSERT INTO `products` (`ItemNumber`, `ProductName`, `UnitsOfMeasure`, `MinStockLevel`, `ProductStatus`, `Category`) VALUES
@@ -346,7 +348,7 @@ INSERT INTO `products` (`ItemNumber`, `ProductName`, `UnitsOfMeasure`, `MinStock
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet a `userroles` táblához
+-- Tábla szerkezet ehhez a táblához `userroles`
 --
 
 DROP TABLE IF EXISTS `userroles`;
@@ -357,7 +359,7 @@ CREATE TABLE IF NOT EXISTS `userroles` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A `userroles` tábla rekordjai
+-- A tábla adatainak kiíratása `userroles`
 --
 
 INSERT INTO `userroles` (`RoleID`, `RoleName`) VALUES
@@ -369,7 +371,7 @@ INSERT INTO `userroles` (`RoleID`, `RoleName`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tábla szerkezet a `users` táblához
+-- Tábla szerkezet ehhez a táblához `users`
 --
 
 DROP TABLE IF EXISTS `users`;
@@ -388,10 +390,10 @@ CREATE TABLE IF NOT EXISTS `users` (
   `UpdatedBy` smallint DEFAULT NULL,
   PRIMARY KEY (`UserID`),
   KEY `UserRole` (`UserRole`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
 --
--- A `users` tábla rekordjai
+-- A tábla adatainak kiíratása `users`
 --
 
 INSERT INTO `users` (`UserID`, `UserName`, `Password`, `Salt`, `FirstName`, `LastName`, `UserEmail`, `UserRole`, `UserStatus`, `CreatedDate`, `ModifiedDate`, `UpdatedBy`) VALUES
@@ -400,9 +402,8 @@ INSERT INTO `users` (`UserID`, `UserName`, `Password`, `Salt`, `FirstName`, `Las
 (3, 'sandorsaffron', 'P/ADnJdGJVteQOF4hIAy8BEv8/h5DMqPJ3DxVkWoSxo=', 'AVMWriwpEUxGTnyvhMLz7Q==', 'Sándor', 'Sáfrány', 'sandorsaffron@gmail.com', 1, 1, '2026-11-14 00:00:00', NULL, 1),
 (4, 'jozsi', 'domYJBE2RwCSx/Zuzgszd12tjPWbHorKN0nx5O4tA28=', 'uVW7Y66uemsQk5jiiO7wRA==', 'József', 'Raklap', 'raktarosjozsi@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
 (5, 'kata', 'TlVRSrmNo6ypkfURZrADgKb1gWryWUBN5htmQXgxLSY=', 'leA0n6brErpi33itfNixTQ==', 'Katalin', 'Polcos', 'polcoskata@gmail.com', 2, 1, '2026-11-14 00:00:00', NULL, 1),
-(6, 'boss', 'T5V1TmQSBLtW/fFB6YE1HKtPsxOJxdu0o4Dy2q3Ec+k=', '9HcTkAlj++RbklK+sJhAjA==', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1);
+(6, 'boss', 'T5V1TmQSBLtW/fFB6YE1HKtPsxOJxdu0o4Dy2q3Ec+k=', '9HcTkAlj++RbklK+sJhAjA==', 'György', 'Garázs', 'gygarage@gmail.com', 4, 1, '2026-11-14 00:00:00', NULL, 1),
 (7, 'admin', 'DisUhUkTC03GZe1cCJqauyYrqu/AHXrT4Y3UB+P9Vvw=', '8xjs2mYLVlaV8FPC/3COkw==', 'Gazdi', 'Rendszer', 'rgazdi@gmail.com', 1, 1, '2026-12-30 00:00:00', NULL, 1);
-
 
 --
 -- Megkötések a kiírt táblákhoz
@@ -415,7 +416,8 @@ ALTER TABLE `movements`
   ADD CONSTRAINT `fk_Movements_CreatedBy` FOREIGN KEY (`CreatedBy`) REFERENCES `users` (`UserID`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_Movements_ItemNumber` FOREIGN KEY (`ItemNumber`) REFERENCES `products` (`ItemNumber`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_Movements_MvmCode` FOREIGN KEY (`MvmCode`) REFERENCES `mvmcodes` (`MovementCode`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_Movements_PartnerID` FOREIGN KEY (`PartnerID`) REFERENCES `partners` (`PartnerID`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_Movements_PartnerID` FOREIGN KEY (`PartnerID`) REFERENCES `partners` (`PartnerID`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_original_movement` FOREIGN KEY (`OriginalMovementID`) REFERENCES `movements` (`TrID`) ON DELETE RESTRICT;
 
 --
 -- Megkötések a táblához `products`
