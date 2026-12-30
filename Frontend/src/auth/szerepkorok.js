@@ -11,3 +11,6 @@ export const KESZLETMOZGATOK = [1, 2]
 
 // Ők vehetnek fel és módosíthatnak terméket vagy partnert
 export const TORZSADAT_SZERKESZTOK = [1, 2]
+
+// A leltárellenőr is korrigálhatja a készletet
+export const KORRIGALOK = [1, 2, 3]

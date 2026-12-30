@@ -1,7 +1,7 @@
 import { alacsonyKeszlet } from '../utils/keszlet'
 import RendezoFejlec from './RendezoFejlec'
 
-export default function KeszletTabla({ termekek, kategoriaNevek, rendezes, onRendezes }) {
+export default function KeszletTabla({ termekek, kategoriaNevek, rendezes, onRendezes, korrigalhat, onKorrekcio }) {
   const kozos = { rendezes, onRendezes }
 
   return (
@@ -36,6 +36,11 @@ export default function KeszletTabla({ termekek, kategoriaNevek, rendezes, onRen
                 <span className="d-block">
                   <span className="badge text-bg-warning">alacsony</span>
                 </span>
+              )}
+              {korrigalhat && termek.productStatus === 1 && (
+                <button className="btn btn-link btn-sm d-block ms-auto p-0" onClick={() => onKorrekcio(termek)}>
+                  Korrekció
+                </button>
               )}
             </td>
           </tr>

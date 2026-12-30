@@ -1,29 +1,36 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../auth/AuthContext'
+import { KORRIGALOK } from '../auth/szerepkorok'
 import KeszletTabla from '../components/KeszletTabla'
+import KorrekcioAblak from '../components/KorrekcioAblak'
 import { rendez, szur } from '../utils/keszlet'
 
 const URES_SZUROK = { kereses: '', kategoria: '', csakAlacsony: false }
 
 export default function Keszlet() {
-  const { hivas } = useAuth()
+  const { felhasznalo, hivas } = useAuth()
   const [termekek, setTermekek] = useState([])
   const [kategoriak, setKategoriak] = useState([])
+  const [partnerek, setPartnerek] = useState([])
   const [szurok, setSzurok] = useState(URES_SZUROK)
   const [rendezes, setRendezes] = useState({ mezo: 'productName', novekvo: true })
   const [toltes, setToltes] = useState(true)
   const [hiba, setHiba] = useState('')
+  const [korrigalando, setKorrigalando] = useState(null)
+  const [uzenet, setUzenet] = useState('')
 
   async function betolt() {
     setToltes(true)
     setHiba('')
     try {
-      const [keszletValasz, kategoriaValasz] = await Promise.all([
+      const [keszletValasz, kategoriaValasz, partnerValasz] = await Promise.all([
         hivas('/stock'),
         hivas('/categories'),
+        hivas('/partners/active'),
       ])
       setTermekek(keszletValasz)
       setKategoriak(kategoriaValasz)
+      setPartnerek(partnerValasz)
     } catch (h) {
       setHiba(h.message)
     } finally {
@@ -39,6 +46,12 @@ export default function Keszlet() {
   function szuroValtozas(esemeny) {
     const { name, type, value, checked } = esemeny.target
     setSzurok({ ...szurok, [name]: type === 'checkbox' ? checked : value })
+  }
+
+  function korrekcioKesz(szoveg) {
+    setKorrigalando(null)
+    setUzenet(szoveg)
+    betolt()
   }
 
   const kategoriaNevek = Object.fromEntries(
@@ -57,6 +70,7 @@ export default function Keszlet() {
       </div>
 
       {hiba && <div className="alert alert-danger" role="alert">{hiba}</div>}
+      {uzenet && <div className="alert alert-success" role="status">{uzenet}</div>}
 
       <div className="card shadow-sm">
         <div className="card-body row g-3 align-items-end">
@@ -119,12 +133,26 @@ export default function Keszlet() {
             kategoriaNevek={kategoriaNevek}
             rendezes={rendezes}
             onRendezes={setRendezes}
+            korrigalhat={KORRIGALOK.includes(felhasznalo.userRole)}
+            onKorrekcio={(termek) => {
+              setUzenet('')
+              setKorrigalando(termek)
+            }}
           />
         )}
         {!toltes && !hiba && lathato.length === 0 && (
           <p className="text-center text-secondary py-4 mb-0">Nincs a szűrésnek megfelelő termék.</p>
         )}
       </div>
+
+      {korrigalando && (
+        <KorrekcioAblak
+          termek={korrigalando}
+          partnerek={partnerek}
+          onBezar={() => setKorrigalando(null)}
+          onKesz={korrekcioKesz}
+        />
+      )}
     </>
   )
 }

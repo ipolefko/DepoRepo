@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../auth/AuthContext'
 import KeresoMezo from '../components/KeresoMezo'
+import { LEGNAGYOBB_MENNYISEG } from '../utils/urlap'
 
 const BEALLITASOK = {
   bevetelezes: {
@@ -18,8 +19,6 @@ const BEALLITASOK = {
     siker: 'Kiadva',
   },
 }
-const LEGNAGYOBB_MENNYISEG = 32767
-
 const termekFelirat = (t) => `${t.itemNumber} – ${t.productName}`
 
 export default function Mozgatas({ tipus }) {
