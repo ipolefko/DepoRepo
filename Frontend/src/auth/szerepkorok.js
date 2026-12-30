@@ -8,3 +8,6 @@ export const SZEREPKOROK = {
 
 // Ők rögzíthetnek bevételezést és kiadást (a backend is ezt ellenőrzi)
 export const KESZLETMOZGATOK = [1, 2]
+
+// Ők vehetnek fel és módosíthatnak terméket vagy partnert
+export const TORZSADAT_SZERKESZTOK = [1, 2]

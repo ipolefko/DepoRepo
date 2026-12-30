@@ -7,6 +7,9 @@ const MENU = [
   { cim: '/', felirat: 'Készlet' },
   { cim: '/bevetelezes', felirat: 'Bevételezés', szerepkorok: KESZLETMOZGATOK },
   { cim: '/kiadas', felirat: 'Kiadás', szerepkorok: KESZLETMOZGATOK },
+  { cim: '/naplo', felirat: 'Mozgásnapló' },
+  { cim: '/termekek', felirat: 'Termékek' },
+  { cim: '/partnerek', felirat: 'Partnerek' },
 ]
 
 export default function Fejlec() {
@@ -18,7 +21,7 @@ export default function Fejlec() {
   )
 
   return (
-    <nav className="navbar navbar-expand-md navbar-dark bg-dark">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
         <Link className="navbar-brand" to="/">
           <i className="bi bi-box-seam me-2" aria-hidden="true" />
@@ -44,8 +47,8 @@ export default function Fejlec() {
             ))}
           </div>
 
-          <div className="d-flex align-items-center justify-content-between gap-3 py-2 py-md-0">
-            <div className="text-white text-md-end lh-sm">
+          <div className="d-flex align-items-center justify-content-between gap-3 py-2 py-lg-0">
+            <div className="text-white text-lg-end lh-sm">
               {felhasznalo.userName}
               <small className="d-block text-white-50">
                 {SZEREPKOROK[felhasznalo.userRole]}
