@@ -1,3 +1,8 @@
 node_modules
 dist
 *.local
+
+# A tesztek ideiglenes fájljai
+tesztek/.dist
+test-results
+playwright-report
