@@ -189,6 +189,33 @@ public class UsersController : ControllerBase
         return NoContent();
     }
 
+    // Felhasznalo jelszavanak csereje
+    [HttpPut("{id:int}/password")]
+    public async Task<IActionResult> ChangePassword(
+        int id, PasswordChangeDto dto)
+    {
+        if (!TryGetAdminId(out var adminId))
+            return Forbid();
+
+        var user = await _context.Users.FindAsync(id);
+
+        if (user == null)
+            return NotFound("A felhasználó nem található.");
+
+        var hasher = new PasswordHasher<DbUser>();
+
+        user.Password = hasher.HashPassword(
+            user, dto.Password);
+
+        user.Salt = "";
+        user.ModifiedDate = DateTime.UtcNow;
+        user.UpdatedBy = adminId;
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
     // Felhasznalo aktivalasa vagy inaktivalasa
     [HttpPatch("{id:int}/status")]
     public async Task<IActionResult> ChangeStatus(

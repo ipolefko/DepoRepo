@@ -25,6 +25,14 @@ public class UserDto
     public sbyte UserRole { get; set; }
 }
 
+public class PasswordChangeDto
+{
+    [Required]
+    [MinLength(12)]
+    [MaxLength(256)]
+    public string Password { get; set; } = "";
+}
+
 public class UserCreateDto : UserDto
 {
     [Required]
