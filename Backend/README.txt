@@ -31,15 +31,10 @@ Csatlakozz a szerverhez a MySQL Workbench alkalmazásban.
 
 Database/raktarkeszlet.sql
 
-Database/001_add_original_movement.sql
-
 Frissítsd a Schemas listát. Az adatbázis neve raktarkeszlet.
 
 Figyelem: az eredeti dump táblákat törlő utasításokat is tartalmaz.
-Meglévő, használatban lévő adatbázison ne futtasd újra. A módosító SQL-t
-adatbázisonként egyszer kell futtatni. A migráció az
-OriginalMovementID mezőt, az egyedi kulcsot és az idegen kulcsot hozza
-létre a sztornózáshoz.
+Meglévő, használatban lévő adatbázison ne futtasd újra.
 
 3. Backend megnyitása
 
@@ -76,7 +71,7 @@ helyőrzők helyett a saját értékeidet megadva:
 
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost;Port=3306;Database=raktarkeszlet;User ID=SAJAT_MYSQL_FELHASZNALO;Password=SAJAT_MYSQL_JELSZO;"
+    "DefaultConnection": "Server=localhost;Port=3306;Database=raktarkeszlet;User ID=SAJAT_MYSQL_FELHASZNALO;Password=SAJAT_MYSQL_JELSZO;TreatTinyAsBoolean=false;"
   },
   "Jwt": {
     "Key": "IDE_A_GENERALT_BASE64_KULCS"
